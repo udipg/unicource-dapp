@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniProof dApp</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>UniProof dApp</h1>
+          <p>Student contribution ledger with blockchain-style mining and wallet tracking.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="top-grid">
+        <div class="card">
+          <h2>Submit Contribution</h2>
+          <form id="contributionForm" class="form-grid">
+            <div class="form-group">
+              <label for="studentId">Student ID</label>
+              <input id="studentId" name="studentId" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="studentName">Student Name</label>
+              <input id="studentName" name="studentName" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="study-help">Study Help</option>
+                <option value="recycling">Recycling</option>
+                <option value="volunteering">Volunteering</option>
+                <option value="event-support">Event Support</option>
+                <option value="peer-mentoring">Peer Mentoring</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hours">Hours</label>
+              <input id="hours" name="hours" type="number" min="0.5" max="20" step="0.5" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+
+            <div class="full">
+              <button type="submit" class="btn">Submit Contribution</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card side-stack">
+          <div>
+            <h2>Mine Pending Contributions</h2>
+            <form id="mineForm">
+              <div class="form-group">
+                <label for="miner">Miner Name</label>
+                <input id="miner" name="miner" type="text" required />
+              </div>
+              <button type="submit" class="btn green">Mine Block</button>
+            </form>
+          </div>
+
+          <hr />
+
+          <div>
+            <h2>Wallet Lookup</h2>
+            <form id="walletForm">
+              <div class="form-group">
+                <label for="walletStudentId">Student ID</label>
+                <input id="walletStudentId" name="walletStudentId" type="text" required />
+              </div>
+              <button type="submit" class="btn secondary">Check Wallet</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="card dashboard-bar">
+        <h2>Dashboard</h2>
+        <div class="toolbar-buttons">
+          <button id="refreshPendingBtn" class="btn secondary">Pending</button>
+          <button id="refreshLedgerBtn" class="btn secondary">Ledger</button>
+          <button id="refreshLeaderboardBtn" class="btn secondary">Leaderboard</button>
+          <button id="validateLedgerBtn" class="btn secondary">Validate Chain</button>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <h2>Status</h2>
+          <pre id="statusBox">Ready.</pre>
+        </div>
+
+        <div class="card">
+          <h2>Pending Contributions</h2>
+          <div id="pendingBox" class="scroll-box"></div>
+        </div>
+
+        <div class="card">
+          <h2>Leaderboard</h2>
+          <div id="leaderboardBox" class="scroll-box"></div>
+        </div>
+
+        <div class="card">
+          <h2>Wallet Result</h2>
+          <div id="walletBox" class="scroll-box"></div>
+        </div>
+
+        <div class="card full-width">
+          <h2>Ledger</h2>
+          <div id="ledgerBox" class="scroll-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
